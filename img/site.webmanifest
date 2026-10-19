@@ -1,0 +1,23 @@
+{
+  "name": "きれいサロン",
+  "short_name": "きれいサロン",
+  "description": "お顔そり・肌ケア専門のきれいサロン",
+  "start_url": "../",
+  "display": "standalone",
+  "background_color": "#100c09",
+  "theme_color": "#100c09",
+  "icons": [
+    {
+      "src": "web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
