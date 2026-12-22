@@ -385,19 +385,43 @@ a:focus-visible {
   padding-inline-end: 3em;
 }
 
+.marquee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marquee-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.marquee-toggle {
+  flex: none;
+  margin-right: 10px;
+  padding: 4px 8px;
+  border: 1px solid #806438;
+  border-radius: 4px;
+  background: #1b150e;
+  color: #e6bf70;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.marquee-toggle[hidden] {
+  display: none;
+}
+
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    white-space: normal;
-  }
-
-  .marquee-track {
-    width: auto;
-    animation: none !important;
-    will-change: auto;
-  }
-
-  .marquee-track span + span {
-    display: none;
+  .marquee.is-playing .marquee-track,
+  .marquee.is-paused .marquee-track {
+    animation-duration: 20s !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
