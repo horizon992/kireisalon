@@ -385,55 +385,14 @@ a:focus-visible {
   padding-inline-end: 3em;
 }
 
-.marquee {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .marquee-window {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   overflow: hidden;
 }
 
-.marquee-toggle {
-  flex: none;
-  margin-right: 10px;
-  padding: 4px 8px;
-  border: 1px solid #806438;
-  border-radius: 4px;
-  background: #1b150e;
-  color: #e6bf70;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.marquee-pause {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.marquee-pause:focus-visible + .marquee-toggle {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 2px;
-}
-
-.marquee:has(.marquee-pause:checked) .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-pause:checked + .marquee-toggle .pause-label,
-.marquee-pause:not(:checked) + .marquee-toggle .play-label {
-  display: none;
-}
-
-/* Keep the marquee controllable even when reduced motion is requested. */
 @media (prefers-reduced-motion: reduce) {
   .marquee .marquee-track {
-    animation-duration: 20s !important;
+    animation-duration: 40s !important;
     animation-iteration-count: infinite !important;
   }
 }
