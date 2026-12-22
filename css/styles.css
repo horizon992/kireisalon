@@ -409,22 +409,34 @@ a:focus-visible {
   cursor: pointer;
 }
 
-.marquee-toggle[hidden] {
-  display: none;
+.marquee-pause {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
-.marquee.is-paused .marquee-track {
+.marquee-pause:focus-visible + .marquee-toggle {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.marquee:has(.marquee-pause:checked) .marquee-track {
   animation-play-state: paused;
 }
 
+.marquee-pause:checked + .marquee-toggle .pause-label,
+.marquee-pause:not(:checked) + .marquee-toggle .play-label {
+  display: none;
+}
+
+/* Keep the marquee controllable even when reduced motion is requested. */
 @media (prefers-reduced-motion: reduce) {
-  .marquee.is-playing .marquee-track,
-  .marquee.is-paused .marquee-track {
+  .marquee .marquee-track {
     animation-duration: 20s !important;
     animation-iteration-count: infinite !important;
   }
 }
-
 .section {
   padding: 94px 7vw;
 }
