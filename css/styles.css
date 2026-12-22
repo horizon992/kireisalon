@@ -373,10 +373,32 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.marquee div {
-  display: inline-block;
-  min-width: max-content;
-  animation: marquee 14s linear infinite;
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track span {
+  flex: none;
+  padding-inline-end: 3em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    white-space: normal;
+  }
+
+  .marquee-track {
+    width: auto;
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .marquee-track span + span {
+    display: none;
+  }
 }
 
 .section {
@@ -1322,11 +1344,11 @@ dialog::backdrop {
 
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
